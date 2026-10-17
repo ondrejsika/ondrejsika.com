@@ -15,12 +15,15 @@ last_significant_update: 7. 10. 2026
 - sluchatka na plavani
 - batuzek na behani (decathlon na kolo)
 - pojisteni (cestovni)
+- telefon na kolo (iPhone 12 mini)
 
 ### Kolo
 
 - kolo
 - helma
 - boty na kolo
+- rukavice na kolo
+- bryle na kolo
 - bike computer (z Decathlonu)
 - pumpa na kolo (velka do auta)
 - pumpicka na kolo (do batuzku)
