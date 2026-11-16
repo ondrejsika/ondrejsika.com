@@ -2,6 +2,7 @@
 name: ondrejsika.com
 future: false
 highlighter: pygments
+permalink: /:path:output_ext
 
 exclude:
   - edit
