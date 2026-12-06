@@ -8,7 +8,7 @@
       .main {
         padding: 0 2em;
         font-family: "IBM Plex Sans", sans-serif;
-        max-width: 800px;
+        {% unless page.full_width %}max-width: 800px;{% endunless %}
       } /*!sc*/
       @media (max-width: 600px) {
         .main {
