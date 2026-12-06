@@ -1,54 +1,84 @@
 ---
 layout: default2021
 title: PF
+full_width: true
+pfs:
+  - year: 2027
+    img: /static/content/pf2027/pf2027_800px.jpg
+  - year: 2026
+    img: /static/content/pf2026/pf2026_800px.jpg
+  - year: 2025
+    img: /static/content/pf2025/pf2025_800px.jpg
+  - year: 2024
+    img: /static/content/pf2024/pf2024_800px.jpg
+  - year: 2023
+    img: /static/content/pf2023/pf2023_800px.jpg
+  - year: 2022
+    img: /static/content/pf2022/PF2022_800px.jpg
+  - year: 2021
+    img: /static/content/pf2021/PF2021_800px.jpg
+  - year: 2020
+    img: /static/content/pf2020/pf2020_800px.jpg
+  - year: 2019
+    img: /static/content/pf2019/pf2019_800px.jpg
+  - year: 2018
+    img: /static/content/pf2018/PF2018_name_800px.jpg
+  - year: 2017
+    img: /static/content/pf2017/pf2017_small.jpg
+  - year: 2016
+    img: /static/content/pf2016/pf2016_small.jpg
+  - year: 2015
+    img: /static/content/pf2015/pf2015_640.png
+  - year: 2014
+    img: /static/content/pf2014/pf2014single.png
+  - year: 2013
+    img: /static/content/pf2013/pf2013inverted.png
+  - year: 2012
+    img: /static/content/pf2012/PF2012.jpg
+  - year: 2011
+    img: /static/content/pf2011/PF2011_scan_800px.jpg
+  - year: 2010
+    img: /static/content/pf2010/PF2010_scan_800px.jpg
+  - year: 2009
+    img: /static/content/pf2009/pf2009.jpg
 ---
 
 <style>
-img {
-    width: 800px;
+.pf-intro {
+  color: #555;
+  margin-top: 0;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1em;
+  align-items: start;
+  margin: 1.5em 0 3em 0;
+}
+.pf-tile {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: white;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pf-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.pf-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 </style>
 
-<div markdown="1">
+<h1 class="header">Ondrej Sika's PF</h1>
 
-<h1>Ondej Sika's PF</h1>
+<p class="pf-intro">My New Year's greeting cards since {{ page.pfs.last.year }}.</p>
 
-[![PF 2027](/static/content/pf2027/pf2027_800px.jpg)](2027.html)
-
-[![PF 2026](/static/content/pf2026/pf2026_800px.jpg)](2026.html)
-
-[![PF 2025](/static/content/pf2025/pf2025_800px.jpg)](2025.html)
-
-[![PF 2024](/static/content/pf2024/pf2024_800px.jpg)](2024.html)
-
-[![PF 2023](/static/content/pf2023/pf2023_800px.jpg)](2023.html)
-
-[![PF 2022](/static/content/pf2022/PF2022_800px.jpg)](2022.html)
-
-[![PF 2021](/static/content/pf2021/PF2021_800px.jpg)](2021.html)
-
-[![PF 2019](/static/content/pf2020/pf2020_800px.jpg)](2020.html)
-
-[![PF 2019](/static/content/pf2019/pf2019_800px.jpg)](2019.html)
-
-[![PF 2018](/static/content/pf2018/PF2018_name_800px.jpg)](2018.html)
-
-[![PF 2017](/static/content/pf2017/pf2017_small.jpg)](2017.html)
-
-[![PF 2016](/static/content/pf2016/pf2016_small.jpg)](2016.html)
-
-[![PF 2015](/static/content/pf2015/pf2015_640.png)](2015.html)
-
-[![PF 2014](/static/content/pf2014/pf2014single.png)](2014.html)
-
-[![PF 2013](/static/content/pf2013/pf2013inverted.png)](2013.html)
-
-[![PF 2012](/static/content/pf2012/PF2012.jpg)](2012.html)
-
-[![PF 2011](/static/content/pf2011/PF2011_scan_800px.jpg)](2011.html)
-
-[![PF 2010](/static/content/pf2010/PF2010_scan_800px.jpg)](2010.html)
-
-[![PF 2009](/static/content/pf2009/pf2009.jpg)](2009.html)
-
-</div>
+<div class="pf-grid">
+{% for pf in page.pfs %}<a class="pf-tile" href="{{ pf.year }}.html">
+  <img src="{{ pf.img }}" alt="PF {{ pf.year }}" loading="lazy">
+</a>
+{% endfor %}</div>
