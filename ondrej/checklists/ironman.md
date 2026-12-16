@@ -36,6 +36,7 @@ last_significant_update: 7. 10. 2026
 - gumovy medvici
 - stahovaci pasky
 - letherman kleste
+- izolacka
 
 ### Beh
 
