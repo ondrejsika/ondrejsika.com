@@ -13,7 +13,7 @@
 
 ## Projects and Companies
 
-- [sika.io](https://sika.io) — freelance IT and DevOps consulting & training
+- [sika.io](https://sika.io) - freelance IT and DevOps consulting & training
 - [ondrej-sika.cz](https://ondrej-sika.cz) - DevOps skoleni v Ceske Republice
-- [SikaLabs](https://sikalabs.com) — DevOps company
-- [Devopsa](https://devopsa.com) — IT and DevOps Hiring company
+- [SikaLabs](https://sikalabs.com) - DevOps company
+- [Devopsa](https://devopsa.com) - IT and DevOps Hiring company
