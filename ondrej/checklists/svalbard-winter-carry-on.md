@@ -8,6 +8,9 @@ title: Svalbard (winter, only carry-on)
 ## {{page.title}}
 
 - GORUCK GR2
+- Packable Bullet Ruck (GORUCK)
+- iphone 16 pro (primary)
+- iphone 17e (secondary)
 - nepromokava bunda - poustni
 - perovka - patagonia
 - svetr - 66 north
@@ -26,7 +29,7 @@ title: Svalbard (winter, only carry-on)
 - deospey
 - notebook + nabijecka
 - kreditka, cash
-- tablet
+- ipad mini
 - papir, tuzka
 - pojistka
 - PAS
@@ -40,3 +43,6 @@ title: Svalbard (winter, only carry-on)
 - Peak Design Capture (na batoh)
 - Canon M200
 - OM System TG-7 (with GPS)
+- rukavice na behani
+- sluchatka na behani
+- kalhoty na behani
