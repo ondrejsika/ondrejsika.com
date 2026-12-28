@@ -7,7 +7,9 @@ layout: default2021
 <span>/ <a href="/ondrej/checklists/">checklists</a></span>
 </div>
 
+<div id="checklist">
 {{ content }}
+</div>
 
 {% if page.last_significant_update %}
   <p style="font-style: italic;">
@@ -15,19 +17,106 @@ layout: default2021
   </p>
 {% endif %}
 
-<p>---</p>
+<style>
+  .checklist-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-top: 1.5em;
+  }
+  .checklist-bar button {
+    font: inherit;
+    font-size: 0.85em;
+    background: white;
+    cursor: pointer;
+  }
+  #checklist-progress {
+    font-size: 0.85em;
+    color: #666;
+  }
+  #checklist.on li.checklist-item {
+    list-style: none;
+    margin-left: -1.2em;
+  }
+  #checklist.on li li.checklist-item {
+    margin-left: -0.3em;
+  }
+  #checklist.on .checklist-item > label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    padding: 0.1em 0;
+    cursor: pointer;
+  }
+  #checklist .checklist-item input {
+    display: none;
+  }
+  #checklist.on .checklist-item input {
+    display: block;
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0.15em 0 0;
+    font-size: 1em;
+    accent-color: #131480;
+    cursor: pointer;
+  }
+  #checklist.on .checklist-item input:checked + span {
+    color: #999;
+    text-decoration: line-through;
+  }
+  @media print {
+    .checklist-bar { display: none; }
+  }
+</style>
 
-<script type="text/javascript" src="/static/src/jquery-3.0.0.min.js"></script>
+<div class="checklist-bar">
+  <button type="button" id="checklist-toggle" class="link-button" aria-pressed="false">Show checkboxes</button>
+  <span id="checklist-progress" aria-live="polite" hidden></span>
+</div>
+
 <script>
-var show_checkboxes = function(){
-    $('li').each(function() {
-        var original = $(this).html();
-        $(this).html('<input type="checkbox" style="margin-right: 10px;">' + original);
-    });
-}
-</script>
+(function () {
+  var list = document.getElementById('checklist');
+  var toggle = document.getElementById('checklist-toggle');
+  var progress = document.getElementById('checklist-progress');
+  var boxes = [];
 
-<a href="#" onclick="show_checkboxes()">show checkboxes</a>
+  function build() {
+    list.querySelectorAll('li').forEach(function (li) {
+      var label = document.createElement('label');
+      var box = document.createElement('input');
+      var text = document.createElement('span');
+      box.type = 'checkbox';
+      // Keep nested lists outside of the label, so they have their own checkboxes
+      Array.from(li.childNodes).forEach(function (node) {
+        if (node.nodeName !== 'UL' && node.nodeName !== 'OL') text.appendChild(node);
+      });
+      label.append(box, text);
+      li.prepend(label);
+      li.classList.add('checklist-item');
+      boxes.push(box);
+    });
+  }
+
+  function updateProgress() {
+    var done = boxes.filter(function (box) { return box.checked; }).length;
+    progress.textContent = done + ' / ' + boxes.length + ' done';
+  }
+
+  toggle.addEventListener('click', function () {
+    if (!boxes.length) build();
+    var on = list.classList.toggle('on');
+    boxes.forEach(function (box) { box.disabled = !on; });
+    toggle.textContent = on ? 'Hide checkboxes' : 'Show checkboxes';
+    toggle.setAttribute('aria-pressed', on);
+    progress.hidden = !on;
+    updateProgress();
+  });
+
+  list.addEventListener('change', updateProgress);
+})();
+</script>
 
 <p class="footer" style="margin-top: 40px">
 --
