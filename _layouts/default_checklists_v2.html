@@ -46,7 +46,12 @@ layout: default2021
   #checklist.on li li.checklist-item {
     margin-left: -0.3em;
   }
-  #checklist.on .checklist-item > label {
+  #checklist.on .checklist-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.3em;
+  }
+  #checklist.on .checklist-row > label {
     display: flex;
     align-items: flex-start;
     gap: 0.5em;
@@ -66,12 +71,30 @@ layout: default2021
     accent-color: #131480;
     cursor: pointer;
   }
-  #checklist.on .checklist-item input:checked + span {
+  #checklist .checklist-skip {
+    display: none;
+  }
+  #checklist.on .checklist-skip {
+    display: block;
+    flex: none;
+    padding: 0.1em 0.4em;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: #999;
+    cursor: pointer;
+  }
+  #checklist.on .checklist-skip:hover,
+  #checklist.on .skipped > .checklist-skip {
+    color: #b00020;
+  }
+  #checklist.on .checklist-item input:checked + span,
+  #checklist.on .skipped > label > span {
     color: #999;
     text-decoration: line-through;
   }
   @media print {
-    .checklist-bar { display: none; }
+    .checklist-bar, #checklist.on .checklist-skip { display: none; }
   }
 </style>
 
@@ -89,24 +112,48 @@ layout: default2021
 
   function build() {
     list.querySelectorAll('li').forEach(function (li) {
+      var row = document.createElement('div');
       var label = document.createElement('label');
       var box = document.createElement('input');
       var text = document.createElement('span');
+      var skip = document.createElement('button');
+      row.className = 'checklist-row';
+      skip.type = 'button';
+      skip.className = 'checklist-skip';
+      skip.textContent = '\u2715';
+      skip.title = 'Skip item';
+      skip.setAttribute('aria-label', 'Skip item');
+      skip.setAttribute('aria-pressed', 'false');
       box.type = 'checkbox';
       // Keep nested lists outside of the label, so they have their own checkboxes
       Array.from(li.childNodes).forEach(function (node) {
         if (node.nodeName !== 'UL' && node.nodeName !== 'OL') text.appendChild(node);
       });
       label.append(box, text);
-      li.prepend(label);
+      row.append(label, skip);
+      li.prepend(row);
       li.classList.add('checklist-item');
       boxes.push(box);
+
+      // Skipped item is crossed out, but not checked
+      function setSkipped(skipped) {
+        row.classList.toggle('skipped', skipped);
+        skip.setAttribute('aria-pressed', skipped);
+      }
+      skip.addEventListener('click', function () {
+        setSkipped(!row.classList.contains('skipped'));
+        box.checked = false;
+        updateProgress();
+      });
+      box.addEventListener('change', function () { setSkipped(false); });
     });
   }
 
   function updateProgress() {
     var done = boxes.filter(function (box) { return box.checked; }).length;
-    progress.textContent = done + ' / ' + boxes.length + ' done';
+    var skipped = list.querySelectorAll('.skipped').length;
+    progress.textContent = done + ' / ' + (boxes.length - skipped) + ' done' +
+      (skipped ? ', ' + skipped + ' skipped' : '');
   }
 
   toggle.addEventListener('click', function () {
