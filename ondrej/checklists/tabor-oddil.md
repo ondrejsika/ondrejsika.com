@@ -1,9 +1,7 @@
 ---
-layout: default_checklists
+layout: default_checklists_v2
 title: Tabor (Oddil)
 ---
-
-[checklists](.)
 
 ## {{page.title}}
 

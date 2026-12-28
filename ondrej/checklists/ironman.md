@@ -1,10 +1,8 @@
 ---
-layout: default_checklists
+layout: default_checklists_v2
 title: IRONMAN
 last_significant_update: 7. 10. 2026
 ---
-
-[checklists](.)
 
 ## {{page.title}}
 
