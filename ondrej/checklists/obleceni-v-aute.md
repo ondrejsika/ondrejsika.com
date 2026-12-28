@@ -1,9 +1,7 @@
 ---
-layout: default_checklists
+layout: default_checklists_v2
 title: Obleceni v Aute
 ---
-
-[checklists](.)
 
 ## {{page.title}}
 
