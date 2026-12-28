@@ -26,6 +26,7 @@ title: Personal Checklists
 - [Surf](surf.html)
 - [Warp Camp, jOpenSpace, ...](warpcamp.html)
 - [IRONMAN](ironman.html)
+- [Obleceni v aute](obleceni-v-aute.html)
 
 ### Archive
 
