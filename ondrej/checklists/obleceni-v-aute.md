@@ -20,4 +20,5 @@ title: Obleceni v Aute
 - rucnik na osuseni
 - sprchovy gel
 - kartacek, pasta na zuby
+- tenky spacak
 - pytel na odpadky (na spinave obleceni)
