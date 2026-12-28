@@ -1,0 +1,41 @@
+---
+layout: default2021
+---
+
+<div style="margin-top: 30px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4em;">
+<span style="font-size: 1.2em; font-weight: bold; font-family: monospace;">ondrejsika.com</span>
+<span>/ <a href="/ondrej/checklists/">checklists</a></span>
+</div>
+
+{{ content }}
+
+{% if page.last_significant_update %}
+  <p style="font-style: italic;">
+    Last significant update: {{ page.last_significant_update }}
+  </p>
+{% endif %}
+
+<p>---</p>
+
+<script type="text/javascript" src="/static/src/jquery-3.0.0.min.js"></script>
+<script>
+var show_checkboxes = function(){
+    $('li').each(function() {
+        var original = $(this).html();
+        $(this).html('<input type="checkbox" style="margin-right: 10px;">' + original);
+    });
+}
+</script>
+
+<a href="#" onclick="show_checkboxes()">show checkboxes</a>
+
+<p class="footer" style="margin-top: 40px">
+--
+<br>
+<b>Ondrej&nbsp;Sika</b>
+<span class="noprint">
+    <a href="/">/home</a>
+    <a href="/site-index.html">/site index</a>
+    <a href="/ondrej">/ondrej</a>
+</span>
+</p>
