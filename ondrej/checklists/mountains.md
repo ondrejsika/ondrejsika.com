@@ -20,6 +20,7 @@ title: Mountains
 - powerbanky
 - alza power station
 - solarni panel (z decathlonu)
+- starlink
 - kartacek, pasta, ?ustni voda
 - rucnik, mydlo
 - tricko na spani
