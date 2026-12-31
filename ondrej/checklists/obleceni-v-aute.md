@@ -24,5 +24,7 @@ title: Obleceni v Aute
 - kartacek, pasta na zuby
 - deosprej
 - tenky spacak
+- papirove kapesnicky
+- toaletni papir
 - pytel na odpadky (na spinave obleceni)
 - taska (vse v tasce)
