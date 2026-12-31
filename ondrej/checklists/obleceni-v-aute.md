@@ -7,6 +7,7 @@ title: Obleceni v Aute
 
 - slusne dlouhe kalhoty (z decathlonu)
 - slusne kratasy (z decathlonu)
+- pasek
 - vyprane boty (slusne)
 - vyprane boty (na behani)
 - 4x tricko
@@ -17,8 +18,11 @@ title: Obleceni v Aute
 - mikina na behani
 - kratasy na behani
 - kratasy na doma / hotel
+- plavky (kratasy na plavani)
 - rucnik na osuseni
 - sprchovy gel
 - kartacek, pasta na zuby
+- deosprej
 - tenky spacak
 - pytel na odpadky (na spinave obleceni)
+- taska (vse v tasce)
