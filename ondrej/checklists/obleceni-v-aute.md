@@ -5,7 +5,7 @@ title: Obleceni v Aute
 
 ## {{page.title}}
 
-- slusne dlohe kalhoty (z decathlonu)
+- slusne dlouhe kalhoty (z decathlonu)
 - slusne kratasy (z decathlonu)
 - vyprane boty (slusne)
 - vyprane boty (na behani)
