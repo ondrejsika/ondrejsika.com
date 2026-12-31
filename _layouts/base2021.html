@@ -40,6 +40,11 @@
       body {
         font-size: 1.35em;
       }
+      @media print {
+        .noprint {
+          display: none;
+        }
+      }
     </style>
     <meta charset="utf-8" />
     <title>{% if page.title %}{{page.title}} | {% endif %}Ondrej Sika - ondrejsika.com</title>
